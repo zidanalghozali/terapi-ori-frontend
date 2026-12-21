@@ -70,7 +70,7 @@ export async function logoutApi(): Promise<{ message: string }> {
 }
 
 // ================================
-// DASHBOARD
+// DASHBOARD ADMIN
 // ================================
 
 export interface DashboardAppointment {
@@ -115,6 +115,46 @@ export interface DashboardResponse {
 
 export async function getAdminDashboard(): Promise<DashboardResponse> {
     return apiRequest<DashboardResponse>('/admin/dashboard');
+}
+
+// ================================
+// DASHBOARD PASIEN
+// ================================
+
+export interface PatientProfile {
+    id: number;
+    name: string;
+    whatsapp: string;
+    gender: string;
+    birth_date: string | null;
+    address: string;
+}
+
+export interface PatientPayment {
+    id: number;
+    receipt_number: string | null;
+    amount: number;
+    method: string;
+    status: string;
+    paid_at: string | null;
+}
+
+export interface PatientAppointment {
+    id: number;
+    appointment_date: string;
+    appointment_time: string;
+    queue_number: string | null;
+    status: string;
+    payment: PatientPayment | null;
+}
+
+export interface PatientDashboardResponse {
+    patient: PatientProfile;
+    appointments: PatientAppointment[];
+}
+
+export async function getPatientDashboard(): Promise<PatientDashboardResponse> {
+    return apiRequest<PatientDashboardResponse>('/patient/dashboard');
 }
 
 // ================================
