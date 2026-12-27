@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
     Activity,
     AlertCircle,
@@ -7,6 +7,7 @@ import {
     ArrowRight,
     CalendarDays,
     CheckCircle2,
+    ClipboardList,
     Clock3,
     CreditCard,
     FileText,
@@ -82,11 +83,12 @@ const allowedTransitions: Record<string, AppointmentStatus[]> = {
 };
 
 const navigationItems = [
-    { label: 'Dashboard Admin', icon: LayoutDashboard, active: true },
-    { label: 'Riwayat Kunjungan', icon: History, active: false },
-    { label: 'Kalender Jadwal', icon: CalendarDays, active: false },
-    { label: 'Data Pasien', icon: Users, active: false },
-    { label: 'Laporan Keuangan', icon: FileText, active: false },
+    { to: '/dashboard', label: 'Dashboard Admin', icon: LayoutDashboard, active: true },
+    { to: '/riwayat-kunjungan', label: 'Riwayat Kunjungan', icon: History, active: false },
+    { to: '/kalender-jadwal', label: 'Kalender Jadwal', icon: CalendarDays, active: false },
+    { to: '/pasien', label: 'Data Pasien', icon: Users, active: false },
+    { to: '/laporan-pendaftaran', label: 'Laporan Pendaftaran', icon: ClipboardList, active: false },
+    { to: '/laporan-keuangan', label: 'Laporan Keuangan', icon: FileText, active: false },
 ];
 
 export default function Dashboard() {
@@ -379,17 +381,14 @@ export default function Dashboard() {
                         const Icon = item.icon;
 
                         return (
-                            <div
+                            <Link
                                 key={item.label}
-                                title={
-                                    item.active
-                                        ? 'Dashboard Admin'
-                                        : 'Halaman belum tersedia'
-                                }
-                                className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium ${
+                                to={item.to}
+                                onClick={() => setSidebarOpen(false)}
+                                className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition ${
                                     item.active
                                         ? 'bg-white/15 text-white shadow-sm'
-                                        : 'cursor-not-allowed text-blue-200/60'
+                                        : 'text-blue-100/80 hover:bg-white/10 hover:text-white'
                                 }`}
                             >
                                 <Icon size={19} />
@@ -397,7 +396,7 @@ export default function Dashboard() {
                                 {item.active && (
                                     <span className="ml-auto h-1.5 w-1.5 rounded-full bg-white" />
                                 )}
-                            </div>
+                            </Link>
                         );
                     })}
                 </nav>

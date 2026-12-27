@@ -207,7 +207,7 @@ export default function Login() {
                             Belum memiliki akun pasien?
                         </p>
                         <Link
-                            to="/pendaftaran"
+                            to="/register"
                             className="mt-2 inline-block text-sm font-semibold text-[#28547C] transition hover:text-[#173653]"
                         >
                             Buat Akun Pasien
